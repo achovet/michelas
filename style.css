@@ -1,0 +1,263 @@
+/*
+Theme Name: MICHELAS Charpente Couverture Zinguerie
+Theme URI: https://www.michelas.fr/
+Author: Entreprise MICHELAS
+Description: Thème vitrine de l'Entreprise MICHELAS (charpente, couverture, zinguerie, isolation à Roiffieux, Ardèche). À l'activation, le thème crée les pages Accueil, Demande de devis et Mentions légales avec tous les contenus et importe les photos dans la médiathèque. Les textes se modifient dans chaque page, bloc par bloc ; téléphone et adresse dans Apparence > Personnaliser > Coordonnées MICHELAS.
+Version: 1.2.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: michelas
+*/
+
+/* Layout : site vitrine une page, bandeau ardoise, sections alternées, coupes de toiture dessinées comme un plan de charpentier */
+:root {
+  --ardoise: #0a2544;      /* bleu marine du logo, couleur de marque */
+  --zinc: #8494ab;         /* gris bleuté zinc */
+  --bois: #ffed00;         /* jaune du logo, accent */
+  --bois-fonce: #0a2544;   /* texte d'accent sur fond clair */
+  --fond: #f5f7fa;
+  --surface: #ffffff;
+  --texte: #0f1c2e;
+  --texte-doux: #46546a;
+  --trait: #d6dde7;
+  --sur-ardoise: #ffffff;
+  --f-titre: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-texte: "Barlow", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --largeur: 1120px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ardoise: #0a2544; --zinc: #8d9db3; --bois: #ffed00; --bois-fonce: #ffed00;
+    --fond: #0b1626; --surface: #112038; --texte: #e9eef5; --texte-doux: #a7b4c6;
+    --trait: #22344f; --sur-ardoise: #ffffff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ardoise: #0a2544; --zinc: #8d9db3; --bois: #ffed00; --bois-fonce: #ffed00;
+  --fond: #0b1626; --surface: #112038; --texte: #e9eef5; --texte-doux: #a7b4c6;
+  --trait: #22344f; --sur-ardoise: #ffffff; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--fond); color: var(--texte); font-family: var(--f-texte); font-size: 1.0625rem; line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--bois); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--f-titre); line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); text-transform: uppercase; }
+h3 { font-size: 1.45rem; text-transform: uppercase; }
+p { margin: 0; }
+.wrap { max-width: var(--largeur); margin-inline: auto; padding-inline: 20px; }
+.etiquette { font-family: var(--f-titre); font-weight: 600; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; color: var(--bois-fonce); }
+.a-completer { display: inline-block; border: 1.5px dashed var(--bois); color: var(--bois-fonce); padding: 0 .4em; border-radius: 3px; font-size: .92em; background: color-mix(in srgb, var(--bois) 35%, transparent); }
+
+/* En-tête */
+/* En-tête bleu marine : logo en version blanche, contours bleu marine comme le fond */
+.entete { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: #0a2544; color: #ffffff; border-bottom: 3px solid var(--bois); }
+.entete .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { display: block; height: 52px; width: auto; }
+.logo small { display: block; font-family: var(--f-titre); font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; line-height: 1.2; }
+.nav { display: flex; gap: 4px 18px; flex-wrap: wrap; font-family: var(--f-titre); font-size: 1.05rem; letter-spacing: .05em; text-transform: uppercase; }
+.nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--bois); }
+
+/* Accueil */
+.hero { background: var(--ardoise); color: var(--sur-ardoise); padding-block: 56px 0; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); text-transform: uppercase; }
+.hero h1 span { color: var(--bois); display: block; }
+.hero .intro { margin-top: 18px; max-width: 34em; font-size: 1.15rem; opacity: .92; }
+.hero .labels { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.pastille { font-family: var(--f-titre); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1.5px solid var(--zinc); padding: 3px 10px; border-radius: 3px; font-size: .95rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding-bottom: 56px; }
+.btn { display: inline-block; font-family: var(--f-titre); font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 12px 22px; border-radius: 3px; border: 2px solid var(--bois); background: var(--bois); color: #0a2544; cursor: pointer; }
+.btn.contour { background: transparent; color: inherit; border-color: var(--zinc); }
+.btn:hover { filter: brightness(1.08); }
+.hero-dessin { min-width: 0; }
+.hero-dessin { margin-bottom: 56px; }
+.hero-dessin img { display: block; width: 100%; max-width: 500px; height: auto; margin-inline: auto; }
+
+/* Chiffres */
+.chiffres { background: var(--surface); border-bottom: 1px solid var(--trait); }
+.chiffres .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.chiffre { padding: 22px 16px; border-left: 1px solid var(--trait); }
+.chiffre:first-child { border-left: 0; padding-left: 0; }
+.chiffre b { font-family: var(--f-titre); font-size: 2.3rem; line-height: 1; display: block; color: var(--texte); font-variant-numeric: tabular-nums; }
+.chiffre span { color: var(--texte-doux); font-size: .95rem; }
+
+section { padding-block: 72px; }
+.tete { display: grid; gap: 10px; margin-bottom: 36px; max-width: 46em; }
+.tete p { color: var(--texte-doux); }
+
+/* Qui sommes-nous */
+.qui .wrap > .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.qui .texte { display: grid; gap: 16px; min-width: 0; }
+.equipe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.equipe div { border-top: 3px solid var(--bois); background: var(--surface); padding: 14px 16px; }
+.equipe b { font-family: var(--f-titre); font-size: 1.25rem; text-transform: uppercase; display: block; }
+.equipe span { color: var(--texte-doux); font-size: .95rem; }
+.photo { aspect-ratio: 4 / 3; max-width: 100%; width: 100%; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--texte-doux); font-size: .95rem; border: 1.5px dashed var(--zinc); border-radius: 4px;
+  background: repeating-linear-gradient(100deg, color-mix(in srgb, var(--bois) 9%, transparent) 0 6px, transparent 6px 19px), var(--surface); }
+.photo b { display: block; font-family: var(--f-titre); text-transform: uppercase; letter-spacing: .06em; color: var(--texte); font-size: 1.1rem; }
+
+/* Prestations */
+.savoir { background: var(--surface); border-block: 1px solid var(--trait); }
+.metiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--trait); }
+.metier { padding: 26px 24px 28px 0; border-bottom: 1px solid var(--trait); display: grid; gap: 8px; align-content: start; min-width: 0; }
+.metier + .metier { padding-left: 24px; border-left: 1px solid var(--trait); }
+.metier:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+.metier svg { width: 44px; height: 44px; color: var(--bois-fonce); }
+.metier p { color: var(--texte-doux); }
+
+/* Isolation */
+.isolation .techniques { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.technique { background: var(--surface); border: 1px solid var(--trait); border-radius: 4px; padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.technique svg { width: 100%; height: auto; display: block; }
+.technique p { color: var(--texte-doux); }
+.isolants { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.isolants .etiquette { margin-right: 6px; }
+.isolant { background: var(--surface); border: 1px solid var(--trait); padding: 6px 14px; border-radius: 999px; font-weight: 500; }
+.note-rge { margin-top: 28px; padding: 18px 20px; background: var(--ardoise); color: var(--sur-ardoise); border-radius: 4px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.note-rge p { flex: 1 1 22em; min-width: 0; }
+
+/* Drone */
+.drone .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+.drone .texte { display: grid; gap: 14px; min-width: 0; }
+.visuel-drone { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; border-radius: 4px; }
+.drone ul { margin: 0; padding-left: 1.1em; color: var(--texte-doux); }
+
+/* Zone */
+.zone { background: var(--ardoise); color: var(--sur-ardoise); }
+.zone .tete p { color: inherit; opacity: .85; }
+.zone .etiquette { color: var(--bois); }
+.zone .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.zone svg { width: 100%; max-width: 440px; height: auto; display: block; margin-inline: auto; }
+.communes { columns: 2; column-gap: 24px; margin: 0; padding: 0; list-style: none; }
+.communes li { padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--zinc) 35%, transparent); break-inside: avoid; }
+.publics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+/* Contact */
+.contact .grille { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: start; }
+.coord { display: grid; gap: 18px; min-width: 0; }
+.coord dl { margin: 0; display: grid; gap: 14px; }
+.coord dt { font-family: var(--f-titre); text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; color: var(--texte-doux); }
+.coord dd { margin: 0; font-size: 1.1rem; font-weight: 500; }
+.reseaux { display: flex; gap: 10px; flex-wrap: wrap; }
+.reseaux a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 1.5px solid var(--trait); padding: 8px 14px; border-radius: 3px; font-weight: 500; background: var(--surface); }
+.reseaux a:hover { border-color: var(--bois); }
+.reseaux svg { width: 20px; height: 20px; }
+form { background: var(--surface); border: 1px solid var(--trait); border-top: 4px solid var(--bois); border-radius: 4px; padding: 26px; display: grid; gap: 16px; min-width: 0; }
+.ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.champ { display: grid; gap: 6px; min-width: 0; }
+label { font-weight: 600; font-size: .95rem; }
+input, select, textarea { font: inherit; color: var(--texte); background: var(--fond); border: 1.5px solid var(--trait); border-radius: 3px; padding: 10px 12px; width: 100%; }
+input:focus, select:focus, textarea:focus { border-color: var(--bois); }
+textarea { min-height: 140px; resize: vertical; }
+.case { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; color: var(--texte-doux); }
+.case input { width: auto; margin-top: 4px; }
+.message-envoi { padding: 12px 14px; border-radius: 3px; background: color-mix(in srgb, var(--bois) 14%, transparent); font-weight: 500; }
+
+/* Pied de page */
+.pied { background: var(--ardoise); color: var(--sur-ardoise); padding-block: 36px; font-size: .95rem; border-top: 3px solid var(--bois); }
+.pied .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+.pied p { opacity: .85; }
+.pied a { opacity: .85; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .qui .wrap > .grille, .drone .wrap, .zone .grille, .contact .grille, .isolation .techniques { grid-template-columns: 1fr; }
+  .hero-dessin { max-width: 520px; }
+  .metiers { grid-template-columns: 1fr 1fr; }
+  .metier, .metier + .metier { padding: 22px 20px 24px 0; border-left: 0; }
+  .metier:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--trait); }
+  .chiffres .wrap { grid-template-columns: 1fr 1fr; }
+  .chiffre:nth-child(3) { border-left: 0; padding-left: 0; }
+  .chiffre:nth-child(n+3) { border-top: 1px solid var(--trait); }
+  section { padding-block: 56px; }
+}
+@media (max-width: 560px) {
+  .metiers { grid-template-columns: 1fr; }
+  .metier:nth-child(even) { padding-left: 0; border-left: 0; }
+  .ligne, .equipe { grid-template-columns: 1fr; }
+  .communes { columns: 1; }
+  .nav { font-size: .98rem; gap: 2px 14px; }
+  form { padding: 18px; }
+}
+
+/* Page mentions légales */
+.legal { padding-block: 56px 72px; }
+.legal .wrap { max-width: 800px; display: grid; gap: 28px; }
+.legal h1 { font-size: clamp(2.2rem, 5vw, 3rem); text-transform: uppercase; }
+.legal h2 { font-size: 1.5rem; margin-bottom: 8px; }
+.legal section { padding: 0; display: grid; gap: 6px; }
+.legal p, .legal li { color: var(--texte-doux); }
+.legal ul { margin: 0; padding-left: 1.1em; }
+.legal strong { color: var(--texte); }
+
+/* Champ piège anti-spam, invisible pour les visiteurs */
+.piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Bloc téléphone en haut à droite */
+.appel { display: grid; justify-items: end; gap: 2px; }
+.appel-tel { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--f-titre); font-weight: 700; font-size: 1.45rem; letter-spacing: .03em; color: var(--bois); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.appel-cta { font-family: var(--f-titre); font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; color: #ffffff; text-decoration: none; border-bottom: 2px solid var(--bois); }
+.appel-cta:hover { color: var(--bois); }
+@media (max-width: 860px) { .appel { justify-items: start; } }
+
+/* Page formulaire */
+.page-form { padding-block: 56px 72px; }
+.page-form h1 { font-size: clamp(2.2rem, 5vw, 3rem); text-transform: uppercase; }
+.form-cadre { background: #ffffff; border: 1px solid var(--trait); border-top: 4px solid var(--bois); border-radius: 4px; max-width: 760px; overflow: hidden; }
+.form-cadre iframe { display: block; width: 100%; height: 2250px; border: 0; }
+.form-secours { margin-top: 18px; color: var(--texte-doux); max-width: 760px; }
+@media (max-width: 560px) { .form-cadre iframe { height: 2600px; } }
+@media (max-width: 560px) { .entete { position: static; } .appel-tel { font-size: 1.3rem; } }
+
+/* Bloc demande de devis (accueil) */
+.cta-devis { background: var(--surface); border: 1px solid var(--trait); border-top: 4px solid var(--bois); border-radius: 4px; padding: 28px; display: grid; gap: 14px; justify-items: start; align-content: start; min-width: 0; }
+.cta-devis p { color: var(--texte-doux); }
+.cta-ou a { color: var(--texte); font-weight: 600; }
+
+/* Nos réalisations : carrousel (défilement horizontal, flèches) */
+.carrousel { position: relative; }
+.galerie { display: grid; align-items: start; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 12px; scrollbar-width: thin; }
+.realisation { margin: 0; display: grid; gap: 10px; min-width: 0; scroll-snap-align: start; }
+.realisation figcaption { display: grid; gap: 2px; }
+.realisation figcaption b { font-family: var(--f-titre); font-size: 1.2rem; text-transform: uppercase; letter-spacing: .03em; }
+.carr-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ardoise); color: var(--bois); font-size: 1.9rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.carr-prec { left: -14px; }
+.carr-suiv { right: -14px; }
+.carr-btn:hover { background: var(--bois); color: #0a2544; }
+.suite-insta { margin-top: 20px; color: var(--texte-doux); }
+.suite-insta a { color: var(--texte); font-weight: 600; }
+@media (max-width: 860px) { .galerie { grid-auto-columns: calc((100% - 24px) / 2); } }
+@media (max-width: 560px) { .galerie { grid-auto-columns: 85%; } .carr-prec { left: -6px; } .carr-suiv { right: -6px; } }
+@media (prefers-reduced-motion: reduce) { .galerie { scroll-behavior: auto; } }
+.realisation-img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+
+
+/* ---------- WordPress ---------- */
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap; }
+body.admin-bar .entete { top: 32px; }
+html { scroll-padding-top: 90px; }
+@media (max-width: 560px) { html, body.admin-bar { scroll-padding-top: 0; } }
+@media (max-width: 782px) { body.admin-bar .entete { top: 46px; } }
+.page-wp { padding-block: 56px 72px; }
+.page-wp .wrap { max-width: 800px; display: grid; gap: 20px; }
+.page-wp h1 { font-size: clamp(2.2rem, 5vw, 3rem); text-transform: uppercase; }
+
+/* ---------- Contact Form 7 (optionnel) ---------- */
+.wpcf7 form { display: grid; gap: 16px; background: var(--carte, #fff); border: 1px solid var(--trait); border-radius: 4px; padding: 24px; }
+.wpcf7 form p { margin: 0; display: grid; gap: 6px; }
+.wpcf7 label { font-weight: 600; color: var(--texte); display: grid; gap: 6px; }
+.wpcf7 .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .wpcf7 .grille-2 { grid-template-columns: 1fr; } }
+.wpcf7 input[type="checkbox"], .wpcf7 input[type="radio"] { width: auto; margin-right: 6px; }
+.wpcf7 .wpcf7-list-item { margin: 0 16px 6px 0; display: inline-flex; align-items: center; }
+.wpcf7 input[type="submit"] { width: auto; justify-self: start; font-family: var(--f-titre); font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; padding: 12px 22px; border-radius: 3px; border: 2px solid var(--bois); background: var(--bois); color: #0a2544; cursor: pointer; }
+.wpcf7 input[type="submit"]:hover { filter: brightness(1.08); }
+.wpcf7-not-valid-tip { color: #c0392b; font-size: .9rem; }
+.wpcf7 form .wpcf7-response-output { margin: 0; border-radius: 3px; }
+.wpcf7-spinner { margin: 0 0 0 12px; }

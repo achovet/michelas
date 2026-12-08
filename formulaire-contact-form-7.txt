@@ -1,0 +1,44 @@
+FORMULAIRE CONTACT FORM 7 (OPTIONNEL)
+=====================================
+
+Par défaut, la page « Demande de devis » affiche votre Google Form : il fonctionne
+tel quel dans WordPress, rien à installer.
+
+Si vous préférez un formulaire WordPress (les demandes arrivent par e-mail) :
+
+1. Extensions > Ajouter > chercher « Contact Form 7 » > Installer > Activer.
+2. Contact > Ajouter. Titre : « Demande de devis ».
+3. Onglet « Formulaire » : effacez tout et collez le bloc ci-dessous.
+4. Onglet « E-mail » : destinataire = yves.michelas@wanadoo.fr (plus tard contact@michelas.fr),
+   objet = Demande de devis : [type-travaux], et dans le corps du message collez :
+   Nom : [nom]
+   Téléphone : [telephone]
+   E-mail : [email]
+   Commune : [commune]
+   Travaux : [type-travaux]
+   Message : [message]
+5. Enregistrez, puis copiez le code court affiché, du type [contact-form-7 id="..." title="Demande de devis"].
+6. Pages > Demande de devis > dans le bloc HTML, remplacez le bloc <div class="form-cadre">…</div>
+   et la ligne « Le formulaire ne s'affiche pas ? » par un bloc « Code court » contenant ce code.
+   Le thème met déjà en forme le formulaire aux couleurs du site.
+
+---------- À coller dans l'onglet « Formulaire » ----------
+<div class="grille-2">
+<label>Nom et prénom *
+[text* nom autocomplete:name]</label>
+<label>Téléphone *
+[tel* telephone autocomplete:tel]</label>
+</div>
+<div class="grille-2">
+<label>E-mail *
+[email* email autocomplete:email]</label>
+<label>Commune du chantier *
+[text* commune]</label>
+</div>
+<label>Type de travaux
+[select type-travaux "Charpente" "Couverture" "Zinguerie" "Isolation" "Fenêtre de toit" "Ossature ou bardage bois" "Mesure ou vérification par drone" "Autre"]</label>
+<label>Votre projet *
+[textarea* message placeholder "Décrivez vos travaux : surface, état actuel, délais souhaités…"]</label>
+[acceptance rgpd] J'accepte que mes informations soient utilisées pour répondre à ma demande (voir les mentions légales). [/acceptance]
+[submit "Envoyer ma demande"]
+------------------------------------------------------------
