@@ -1,0 +1,1 @@
+Pour installer ou mettre à jour le thème : téléchargez michelas.zip, puis dans WordPress, Apparence > Thèmes > Ajouter > Téléverser un thème > Remplacer.
