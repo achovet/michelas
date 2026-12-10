@@ -1,0 +1,13 @@
+{
+  "name": "Entreprise MICHELAS",
+  "short_name": "MICHELAS",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0a2544",
+  "theme_color": "#0a2544",
+  "icons": [
+    { "src": "/assets/images/favicon.png", "sizes": "any", "type": "image/png" },
+    { "src": "/assets/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

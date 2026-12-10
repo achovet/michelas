@@ -1,17 +1,4 @@
-/*
-Theme Name: MICHELAS Charpente Couverture Zinguerie
-Theme URI: https://www.michelas.fr/
-Author: Entreprise MICHELAS
-Description: Thème vitrine de l'Entreprise MICHELAS (charpente, couverture, zinguerie, isolation à Roiffieux, Ardèche). À l'activation, le thème crée les pages Accueil, Demande de devis et Mentions légales avec tous les contenus et importe les photos dans la médiathèque. Les textes se modifient dans chaque page, bloc par bloc ; téléphone et adresse dans Apparence > Personnaliser > Coordonnées MICHELAS.
-Version: 1.2.0
-Requires at least: 6.0
-Requires PHP: 7.4
-License: GNU General Public License v2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: michelas
-*/
-
-/* Layout : site vitrine une page, bandeau ardoise, sections alternées, coupes de toiture dessinées comme un plan de charpentier */
+/* Entreprise MICHELAS : feuille de style du site statique */
 :root {
   --ardoise: #0a2544;      /* bleu marine du logo, couleur de marque */
   --zinc: #8494ab;         /* gris bleuté zinc */
@@ -237,27 +224,46 @@ textarea { min-height: 140px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { .galerie { scroll-behavior: auto; } }
 .realisation-img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 
-
-/* ---------- WordPress ---------- */
-.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap; }
-body.admin-bar .entete { top: 32px; }
+/* Accessibilité et défilement */
 html { scroll-padding-top: 90px; }
-@media (max-width: 560px) { html, body.admin-bar { scroll-padding-top: 0; } }
-@media (max-width: 782px) { body.admin-bar .entete { top: 46px; } }
+@media (max-width: 560px) { html { scroll-padding-top: 0; } }
+.lien-evitement { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--bois); color: #0a2544; padding: 10px 16px; font-weight: 600; }
+.lien-evitement:focus { left: 8px; top: 8px; }
 .page-wp { padding-block: 56px 72px; }
-.page-wp .wrap { max-width: 800px; display: grid; gap: 20px; }
+.page-wp .wrap { max-width: 800px; display: grid; gap: 20px; justify-items: start; }
 .page-wp h1 { font-size: clamp(2.2rem, 5vw, 3rem); text-transform: uppercase; }
+img { max-width: 100%; }
 
-/* ---------- Contact Form 7 (optionnel) ---------- */
-.wpcf7 form { display: grid; gap: 16px; background: var(--carte, #fff); border: 1px solid var(--trait); border-radius: 4px; padding: 24px; }
-.wpcf7 form p { margin: 0; display: grid; gap: 6px; }
-.wpcf7 label { font-weight: 600; color: var(--texte); display: grid; gap: 6px; }
-.wpcf7 .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 560px) { .wpcf7 .grille-2 { grid-template-columns: 1fr; } }
-.wpcf7 input[type="checkbox"], .wpcf7 input[type="radio"] { width: auto; margin-right: 6px; }
-.wpcf7 .wpcf7-list-item { margin: 0 16px 6px 0; display: inline-flex; align-items: center; }
-.wpcf7 input[type="submit"] { width: auto; justify-self: start; font-family: var(--f-titre); font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; padding: 12px 22px; border-radius: 3px; border: 2px solid var(--bois); background: var(--bois); color: #0a2544; cursor: pointer; }
-.wpcf7 input[type="submit"]:hover { filter: brightness(1.08); }
-.wpcf7-not-valid-tip { color: #c0392b; font-size: .9rem; }
-.wpcf7 form .wpcf7-response-output { margin: 0; border-radius: 3px; }
-.wpcf7-spinner { margin: 0 0 0 12px; }
+/* Pages prestations */
+.fil { background: var(--surface); border-bottom: 1px solid var(--trait); font-size: .92rem; color: var(--texte-doux); }
+.fil .wrap { padding-block: 10px; }
+.fil a { text-decoration: none; font-weight: 500; }
+.fil a:hover { text-decoration: underline; }
+.service-hero { background: var(--ardoise); color: var(--sur-ardoise); padding-block: 56px; }
+.service-hero .etiquette { color: var(--bois); }
+.service-hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); text-transform: uppercase; margin-top: 12px; }
+.service-hero .intro { margin-top: 18px; max-width: 38em; font-size: 1.15rem; opacity: .92; }
+.service-hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.service-corps .wrap.grille { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
+.service-corps .texte { display: grid; gap: 14px; min-width: 0; }
+.service-corps .texte h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin-top: 10px; }
+.service-corps .texte h2:first-child { margin-top: 0; }
+.service-corps .texte p, .service-corps .texte li { color: var(--texte-doux); }
+.service-corps .texte ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.service-photo { margin: 0; position: sticky; top: 100px; }
+.service-zone { background: var(--surface); border-block: 1px solid var(--trait); padding-block: 48px; }
+.service-zone .wrap { display: grid; gap: 12px; max-width: 860px; }
+.service-zone h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.service-zone p { color: var(--texte-doux); }
+.service-cta { background: var(--ardoise); color: var(--sur-ardoise); padding-block: 56px; }
+.service-cta .wrap { display: grid; gap: 12px; justify-items: start; }
+.service-cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.service-autres { padding-block: 48px; }
+.service-autres h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.service-autres ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.service-autres a { display: inline-block; background: var(--surface); border: 1px solid var(--trait); padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 500; }
+.service-autres a:hover { border-color: var(--bois); }
+.metier h3 a { text-decoration: none; }
+.metier h3 a:hover { text-decoration: underline; text-decoration-color: var(--bois); }
+.pied-prestations { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; }
+@media (max-width: 860px) { .service-corps .wrap.grille { grid-template-columns: 1fr; } .service-photo { position: static; max-width: 560px; } }
